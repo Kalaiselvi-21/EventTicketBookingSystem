@@ -49,7 +49,7 @@ async function bookTicket(seatNumber, customerName) {
   return updatedTicket;
 }
 
-bookTicket("A5", "Kalai");
+//bookTicket("A5", "Kalai");
 async function cancelTicket(seatNumber) {
   const ticket = tickets.find((t) => t.seatNumber == seatNumber);
   if (!ticket) {
@@ -58,7 +58,7 @@ async function cancelTicket(seatNumber) {
   if (ticket.status == "available") {
     throw new Error("Seat is not booked");
   }
-  const updatedTicket = { ...ticket, status: "available", cuatomerName: null };
+  const updatedTicket = { ...ticket, status: "available", customerName: null };
   tickets = tickets.map((t) =>
     t.seatNumber == seatNumber ? updatedTicket : t
   );
@@ -88,4 +88,17 @@ function getBookingSummary() {
   console.log(`Total Available: ${totalAvailableTickets}`);
   console.log(`Total Revenue: ${totalRevenue}`);
 }
-getBookingSummary();
+//getBookingSummary();
+
+//Example Usage
+
+(async () => {
+    listAvailabletickets();
+    await bookTicket("A1" , "Kalai");
+    await bookTicket("A2" , "Keerthana");
+    searchTickets("Kalai");
+    searchTickets("Keerthana");
+    await cancelTicket("A2");
+    getBookingSummary();
+
+})();
