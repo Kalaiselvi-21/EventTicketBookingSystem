@@ -78,15 +78,10 @@ function searchTickets(customerName) {
 searchTickets("Kalai");
 
 function getBookingSummary() {
-  let totalBooked = 0;
-  let totalRevenue = 0;
-  for (let ticket of tickets) {
-    if (ticket.status == "booked") {
-      totalBooked++;
-      totalRevenue += ticket.price;
-    }
-  }
-  let totalAvailableTickets = tickets.length - totalBooked;
+  const totalBooked = tickets.filter(t => t.status == "booked").length;
+  let totalRevenue = tickets.filter(t => t.status == "booked")
+                            .reduce((sum, t) => sum + t.price, 0);
+  const totalAvailableTickets = tickets.length - totalBooked;
 
   console.log("Booking Summary: ");
   console.log(`Total Booked: ${totalBooked}`);
